@@ -296,7 +296,7 @@ setTimeout(run,2500);setTimeout(run,5000);
   if(!(path===''||path==='/ar'))return;
   var J='https://cdn.jsdelivr.net/gh/TiTansStore/oceangames-assets@c0ef37b79f9f3af2173e7134c27849494cb9f7b5/hero/';
   var ST='https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/';
-  var O='/ar/';
+  var O='/';
   var SL=[
     {t:'ألعاب بلايستيشن 5',em:'من 74.99 ر.س',p:'قراند 6، إلدن رينغ، ريزدنت ايفل ريكويم وغيرها، تلعبها من حسابك الشخصي مع ضمان سنة.',
      b1:['تصفح ألعاب بلايستيشن',O+'playstation/c477347009'],b2:['اطلب قراند 6',O+'grand-theft-auto-6-ps5-primary/p822014425'],
@@ -401,7 +401,7 @@ setTimeout(run,2500);setTimeout(run,5000);
    v0.2.21: قسم «ألعاب بيسي» فوق ألعاب الأوفلاين والبكجات والأونلاين (يفتح قائمة فرعية). */
 (function(){try{
   var EN=(document.documentElement.lang||'ar').slice(0,2)==='en';
-  var L=EN?'/en/':'/ar/';
+  var L=EN?'/en/':'/';
   var PC=['220339287',EN?'PC Games':'ألعاب بيسي'];
   var KIDS=[
     ['413858039',EN?'Offline Games':'ألعاب أوفلاين',L+'offline-games/c365938331'],
