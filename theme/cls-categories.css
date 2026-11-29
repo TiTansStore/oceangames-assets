@@ -1,0 +1,112 @@
+/* ==========================================================================
+   2026-11-29: ثبات صفحات الأقسام (CLS)
+   هذا الجزء يحل محل جزء «حجز مكان بانر العرض» اللي في آخر الكود المخصص.
+   أ. لكل صفحات الأقسام: حجز مكان شبكة المنتجات وسلايدرات الأقسام الرئيسية
+      وآراء العملاء ومسار التنقل، وإخفاء اللي تحت الشبكة لين توصل المنتجات.
+   ب. بانر العرض في قسم الأوفلاين (يحطه الكود المخصص JS في المكان المحجوز).
+   ج. مسار التنقل في الجوال للأقسام اللي اسمها ينزل سطرين.
+   كل القواعد تشتغل بس في صفحة قسم (فيها .nav-header وقائمة منتجات من القسم).
+   ========================================================================== */
+
+/* ---------- أ. كل صفحات الأقسام ---------- */
+
+/* 1. شبكة المنتجات: لين توصل أول بطاقة يبقى مكانها بطول الشاشة.
+      على div.main-content لأن salla-products-list قبل التحميل inline وما ياخذ ارتفاع.
+      لو القسم فاضي ينفك الحجز بعد 10 ثواني. */
+.app-inner:has(> .nav-header) div.main-content:has(> salla-products-list[source="product.index"]):not(:has(custom-salla-product-card)) {
+  min-height: 100vh;
+  animation: og-cat-release 0s linear 10s forwards;
+}
+@keyframes og-cat-release { to { min-height: 0; } }
+
+/* 2. اللي تحت الشبكة (الوصف، آراء العملاء، الفوتر) مخفي لين توصل أول بطاقة،
+      فيظهر في مكانه النهائي بدل ما يطلع فوق وبعدين ينزل. يظهر بعد 10 ثواني لو القسم فاضي.
+      مخفي بـ visibility عشان مكانه يبقى محسوب وما يتحسب عليه اهتزاز. */
+.app-inner:has(> .nav-header):has(salla-products-list[source="product.index"]):not(:has(custom-salla-product-card)) > div.container:has(div.main-content) ~ * {
+  visibility: hidden;
+  animation: og-cat-reveal 0s linear 10s forwards;
+}
+@keyframes og-cat-reveal { to { visibility: visible; } }
+
+/* 3. سلايدرات الأقسام الرئيسية (ألعاب بيسي، ألعاب الأوفلاين): أقل ارتفاع تاخذه بعد التحميل
+      حسب عرض الشاشة، عشان ما يكبر السلايدر من صفر ويدف اللي تحته */
+.app-inner:has(> .nav-header) > .cat-slider-container:has(salla-products-slider[source="product.index"]) {
+  min-height: calc(165px + 17.5vw);
+}
+@media (max-width: 767px) {
+  .app-inner:has(> .nav-header) > .cat-slider-container:has(salla-products-slider[source="product.index"]) {
+    min-height: calc(200px + 38vw);
+  }
+}
+/* عنوان السلايدر يكبر من 22 لـ 43 لما تظهر الأسهم، والسلايدر نفسه يظهر قصير ويكبر مع البطاقات */
+.app-inner:has(> .nav-header) > .cat-slider-container .s-slider-block__title {
+  min-height: 43px;
+}
+.app-inner:has(> .nav-header) > .cat-slider-container .s-slider-container {
+  min-height: calc(115px + 17.5vw);
+}
+@media (max-width: 767px) {
+  .app-inner:has(> .nav-header) > .cat-slider-container .s-slider-container {
+    min-height: calc(150px + 37vw);
+  }
+}
+/* قبل ما يشتغل السلايدر تكون البطاقات بمكان ثاني وبعدين تنتقل، فنخفيها لين يشتغل (أو بعد 10 ثواني) */
+.app-inner:has(> .nav-header) > .cat-slider-container .s-slider-container:not(.swiper-initialized) {
+  visibility: hidden;
+  animation: og-cat-reveal 0s linear 10s forwards;
+}
+
+/* 4. آراء العملاء: يبدأ صغير ويكبر لما يتعبى، فنحجز له لين ينضاف صف الأرقام (og-tstats) */
+.app-inner:has(> .nav-header):has(:is(salla-products-list, salla-products-slider)[source="product.index"]) > section.s-block--testimonials:not(:has(.og-tstats)) {
+  min-height: 495px;
+}
+@media (max-width: 767px) {
+  .app-inner:has(> .nav-header):has(:is(salla-products-list, salla-products-slider)[source="product.index"]) > section.s-block--testimonials:not(:has(.og-tstats)) {
+    min-height: 440px;
+  }
+}
+
+/* 5. مسار التنقل (salla-breadcrumb) يظهر بعد تحميل سلة: نحجز له سطر واحد 20px */
+.app-inner:has(> .nav-header):has(:is(salla-products-list, salla-products-slider)[source="product.index"]) > .nav-header nav.breadcrumbs:not(:has(salla-breadcrumb.hydrated)) {
+  min-height: 20px;
+}
+
+/* ---------- ب. بانر العرض في قسم الأوفلاين ---------- */
+/* المكان المحجوز: عرض البانر = عرض .container (حده 1480px)، مسافة 16px فوق،
+   ونسبة صورة الكمبيوتر 2400/933، وصورة الجوال 1080/980 (حتى 767px).
+   لإضافة قسم: أضف ,[source-value="رقم القسم"] داخل :is() هنا وفي OG_OFFER_CATS في JS. */
+.app-inner:has(salla-products-list[source="product.index"]:is([source-value="365938331"])) > .nav-header::after {
+  content: "";
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1480px;
+  margin: 16px auto 0;
+  padding: 0;
+  aspect-ratio: 2400 / 933;
+  pointer-events: none;
+}
+@media (max-width: 767px) {
+  .app-inner:has(salla-products-list[source="product.index"]:is([source-value="365938331"])) > .nav-header::after {
+    aspect-ratio: 1080 / 980;
+  }
+}
+/* لما ينحط البانر (أو لو ما انحط لأي سبب) يتقفل المكان المحجوز */
+.app-inner:has(salla-products-list[source="product.index"]:is([source-value="365938331"])) > .nav-header:has(> .og-offer-bn)::after,
+.app-inner:has(salla-products-list[source="product.index"]:is([source-value="365938331"])) > .nav-header.og-offer-off::after {
+  content: none;
+  display: none;
+}
+
+/* ---------- ج. مسار التنقل سطرين في الجوال ---------- */
+/* اسم قسم الأوفلاين ينزل سطرين تحت 477px، واسم البكجات تحت 480px */
+@media (max-width: 476px) {
+  .app-inner:has(> .nav-header):has(salla-products-list[source="product.index"]:is([source-value="365938331"])) > .nav-header nav.breadcrumbs:not(:has(salla-breadcrumb.hydrated)) {
+    min-height: 40px;
+  }
+}
+@media (max-width: 479px) {
+  .app-inner:has(> .nav-header):has(salla-products-list[source="product.index"]:is([source-value="1314382021"])) > .nav-header nav.breadcrumbs:not(:has(salla-breadcrumb.hydrated)) {
+    min-height: 40px;
+  }
+}
