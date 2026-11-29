@@ -1,0 +1,52 @@
+/* ==========================================================================
+   2026-11-29: حجز مكان بانر العرض في صفحة القسم (CLS)
+   البانر (div.container.og-offer-bn) يضيفه الكود المخصص بعد ظهور الصفحة.
+   هنا نحجز مكانه من أول تحميل بنفس العرض والنسبة والمسافة وفي نفس المكان
+   (آخر عنصر في .app-inner > .nav-header بعد .sub-nav-header)، والكود يحط
+   البانر في المكان المحجوز فيتقفل الحجز في نفس اللحظة وما يتحرك شي.
+   الأقسام: نفس الأرقام اللي في OG_OFFER_CATS في الكود المخصص (JS).
+   لإضافة قسم: أضف ,[source-value="رقم القسم"] داخل :is() في كل القواعد تحت.
+   ========================================================================== */
+
+/* 1. المكان المحجوز: عرض البانر = عرض .container (حده 1480px)، مسافة 16px فوق،
+      ونسبة صورة الكمبيوتر 2400/933، وصورة الجوال 1080/980 (حتى 767px) */
+.app-inner:has(salla-products-list[source="product.index"]:is([source-value="365938331"])) > .nav-header::after {
+  content: "";
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1480px;
+  margin: 16px auto 0;
+  padding: 0;
+  aspect-ratio: 2400 / 933;
+  pointer-events: none;
+}
+@media (max-width: 767px) {
+  .app-inner:has(salla-products-list[source="product.index"]:is([source-value="365938331"])) > .nav-header::after {
+    aspect-ratio: 1080 / 980;
+  }
+}
+/* لما ينحط البانر (أو لو ما انحط لأي سبب) يتقفل المكان المحجوز */
+.app-inner:has(salla-products-list[source="product.index"]:is([source-value="365938331"])) > .nav-header:has(> .og-offer-bn)::after,
+.app-inner:has(salla-products-list[source="product.index"]:is([source-value="365938331"])) > .nav-header.og-offer-off::after {
+  content: none;
+  display: none;
+}
+
+/* 2. مسار التنقل (salla-breadcrumb) يظهر بعد تحميل سلة ويدف البانر تحت.
+      نحجز سطر واحد 20px، وفي الجوال سطرين 40px لأن اسم القسم ينزل سطرين تحت 477px */
+.app-inner:has(salla-products-list[source="product.index"]:is([source-value="365938331"])) > .nav-header nav.breadcrumbs:not(:has(salla-breadcrumb.hydrated)) {
+  min-height: 20px;
+}
+@media (max-width: 476px) {
+  .app-inner:has(salla-products-list[source="product.index"]:is([source-value="365938331"])) > .nav-header nav.breadcrumbs:not(:has(salla-breadcrumb.hydrated)) {
+    min-height: 40px;
+  }
+}
+
+/* 3. لين ما توصل المنتجات يبقى مكان القائمة بطول الشاشة، عشان اللي تحتها
+      (قسم الوصف والتقييمات والفوتر) ما يطلع في الشاشة وبعدين ينزل.
+      على div.main-content لأن salla-products-list قبل التحميل inline وما ياخذ ارتفاع */
+.app-inner div.main-content:has(> salla-products-list[source="product.index"]:is([source-value="365938331"])):not(:has(.s-product-card-entry)) {
+  min-height: 100vh;
+}
