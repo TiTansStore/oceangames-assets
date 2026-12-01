@@ -298,9 +298,9 @@ setTimeout(run,2500);setTimeout(run,5000);
   var ST='https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/';
   var O='/';
   var SL=[
-    {t:'ألعاب بلايستيشن 5',em:'من 74.99 ر.س',p:'قراند 6، إلدن رينغ، ريزدنت ايفل ريكويم وغيرها، تلعبها من حسابك الشخصي مع ضمان سنة.',
+    {t:'ألعاب بلايستيشن 5',em:'من 39.99 ر.س',p:'قراند 6، إلدن رينغ، ريزدنت ايفل ريكويم وغيرها، تلعبها من حسابك الشخصي مع ضمان سنة.',
      b1:['تصفح ألعاب بلايستيشن',O+'playstation/c477347009'],b2:['اطلب قراند 6',O+'grand-theft-auto-6-ps5-primary/p822014425'],
-     c:[[J+'ps5/elden-400.webp',O+'elden-ring-ps5-primary/p298056513','إلدن رينغ'],
+     c:[[J+'ps5/elden-400.webp',O+'elden-ring-ps5/p280183075','إلدن رينغ'],
         ['https://cdn.jsdelivr.net/gh/TiTansStore/oceangames-assets@72f40e9/hero/light/phantom-blade-zero-poster-300.webp',O+'phantom-blade-zero-ps5-primary/p1513787734','فانتوم بليد زيرو'],
         [J+'ps5/gta6-400.webp',O+'grand-theft-auto-6-ps5-primary/p822014425','قراند 6','قراند 6، 169.99 ر.س'],
         [J+'ps5/requiem-400.webp',O+'resident-evil-requiem-ps5-primary/p1732692940','ريزدنت ايفل ريكويم','ريكويم، 84.99 ر.س']]},
@@ -367,6 +367,7 @@ setTimeout(run,2500);setTimeout(run,5000);
 (function(){try{
   var EN=(document.documentElement.lang||'ar').slice(0,2)==='en';
   var tag=function(full){
+    if(/PS4|بلايستيشن 4/i.test(full))return 'PS4';
     if(/PS5|بلايستيشن|playstation/i.test(full))return 'PS5';
     if(/ستيم|steam/i.test(full))return EN?'Steam PC':'ستيم PC';
     if(/\bPC\b|windows|للكمبيوتر/i.test(full))return 'PC';
@@ -380,7 +381,7 @@ setTimeout(run,2500);setTimeout(run,5000);
       var full=a.getAttribute('title')||a.getAttribute('aria-label')||'';
       var t=tag(full);if(!t)continue;
       var shown=(a.textContent||'').trim();
-      if(shown.indexOf(t)>-1||(t==='PS5'&&/بلايستيشن|playstation/i.test(shown))||(t!=='PS5'&&/ستيم|steam/i.test(shown)))continue;
+      if(shown.indexOf(t)>-1||((t==='PS5'||t==='PS4')&&/بلايستيشن|playstation/i.test(shown))||(t!=='PS5'&&t!=='PS4'&&/ستيم|steam/i.test(shown)))continue;
       var s=document.createElement('span');s.className='og-plat';s.textContent='- '+t;
       a.appendChild(document.createTextNode(' '));a.appendChild(s);
     }
@@ -411,7 +412,8 @@ setTimeout(run,2500);setTimeout(run,5000);
   var TOP=[
     ['395558740',EN?'Home':'الرئيسية',L],
     PC,
-    ['818005567',EN?'PS5 Games':'ألعاب بلايستيشن',L+'playstation/c477347009'],
+    ['818005567',EN?'PS5 Games':'ألعاب بلايستيشن 5',L+'playstation/c477347009'],
+    ['978382462',EN?'PS4 Games':'ألعاب بلايستيشن 4',L+'-/c978382462'],
     ['759729420',EN?'Get Your Order':'استلم طلبك','https://code.oceangames.shop/']
   ];
   var links=function(ul){return Array.prototype.filter.call(ul.children,function(li){return li.tagName==='LI'&&!li.classList.contains('links')&&!li.classList.contains('og-mi')&&li.querySelector(':scope > a.sidemenu-link');});};
