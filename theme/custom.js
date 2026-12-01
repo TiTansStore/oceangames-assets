@@ -301,7 +301,7 @@ setTimeout(run,2500);setTimeout(run,5000);
     {t:'ألعاب بلايستيشن 5',em:'من 39.99 ر.س',p:'قراند 6، إلدن رينغ، ريزدنت ايفل ريكويم وغيرها، تلعبها من حسابك الشخصي مع ضمان سنة.',
      b1:['تصفح ألعاب بلايستيشن',O+'playstation/c477347009'],b2:['اطلب قراند 6',O+'grand-theft-auto-6-ps5-primary/p822014425'],
      c:[[J+'ps5/elden-400.webp',O+'elden-ring-ps5/p280183075','إلدن رينغ'],
-        ['https://cdn.jsdelivr.net/gh/TiTansStore/oceangames-assets@72f40e9/hero/light/phantom-blade-zero-poster-300.webp',O+'phantom-blade-zero-ps5-primary/p1513787734','فانتوم بليد زيرو'],
+        ['https://cdn.jsdelivr.net/gh/TiTansStore/oceangames-assets@72f40e9/hero/light/phantom-blade-zero-poster-300.webp',O+'phantom-blade-zero-ps5/p1164838799','فانتوم بليد زيرو'],
         [J+'ps5/gta6-400.webp',O+'grand-theft-auto-6-ps5-primary/p822014425','قراند 6','قراند 6، 169.99 ر.س'],
         [J+'ps5/requiem-400.webp',O+'resident-evil-requiem-ps5-primary/p1732692940','ريزدنت ايفل ريكويم','ريكويم، 84.99 ر.س']]},
     {t:'ألعاب أونلاين',em:'من 9.99 ر.س',p:'مودرن وارفير 4، آرك رايدرز، فيفا 27 وريد ديد 2 على حساب ستيم خاص بك، تغير بياناته وتلعب أونلاين.',
