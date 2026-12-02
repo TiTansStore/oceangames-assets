@@ -402,21 +402,25 @@ setTimeout(run,2500);setTimeout(run,5000);
 
 /* og v0.2.21 (2026-11-27): سلة أحيانا ترسل نسخة قديمة من القائمة الجانبية (الحسابات والاشتراكات والدسكورد).
    هذا يبني روابط القائمة من جديد بالأقسام الحالية بس، مهما كانت النسخة اللي وصلت.
-   v0.2.21: قسم «ألعاب بيسي» فوق ألعاب الأوفلاين والبكجات والأونلاين (يفتح قائمة فرعية). */
+   v0.2.21: قسم «ألعاب بيسي» فوق ألعاب الأوفلاين والبكجات والأونلاين (يفتح قائمة فرعية).
+   v0.2.24 (2026-12-02): أقسام متداخلة بطلب المالك: ألعاب البي سي ← (أوفلاين ← بكجات ومفردة) وأونلاين، وألعاب البلايستيشن ← 5 و4. */
 (function(){try{
   var EN=(document.documentElement.lang||'ar').slice(0,2)==='en';
   var L=EN?'/en/':'/';
-  var PC=['220339287',EN?'PC Games':'ألعاب بيسي'];
-  var KIDS=[
-    ['413858039',EN?'Offline Games':'ألعاب أوفلاين',L+'offline-games/c365938331'],
-    ['1786185712',EN?'Offline Bundles':'بكجات أوفلاين',L+'-/c1314382021'],
-    ['1146889969',EN?'Online Games':'ألعاب أونلاين',L+'onlinegames/c917561752']
-  ];
-  var TOP=[
+  var PC=['220339287'];
+  var TREE=[
     ['395558740',EN?'Home':'الرئيسية',L],
-    PC,
-    ['818005567',EN?'PS5 Games':'ألعاب بلايستيشن 5',L+'playstation/c477347009'],
-    ['978382462',EN?'PS4 Games':'ألعاب بلايستيشن 4',L+'-/c978382462'],
+    ['220339287',EN?'PC Games':'ألعاب البي سي - PC Games',null,[
+      ['1462054649',EN?'PC Games | Offline':'ألعاب البي سي | Offline',null,[
+        ['1786185712',EN?'PC Game Bundles | Offline':'بكجات ألعاب البي سي | Offline',L+'-/c1314382021'],
+        ['413858039',EN?'Single PC Games | Offline':'ألعاب البي سي المفردة | Offline',L+'offline-games/c365938331']
+      ]],
+      ['1146889969',EN?'Private PC Games | Online':'ألعاب البي سي الخاصة | Online',L+'onlinegames/c917561752']
+    ]],
+    ['1286966212',EN?'PlayStation Games':'ألعاب البلايستيشن - PlayStation Games',null,[
+      ['818005567',EN?'PlayStation 5':'بلايستيشن 5 - PlayStation 5',L+'playstation/c477347009'],
+      ['978382462',EN?'PlayStation 4':'بلايستيشن 4 - PlayStation 4',L+'-/c978382462']
+    ]],
     ['759729420',EN?'Get Your Order':'استلم طلبك','https://code.oceangames.shop/']
   ];
   var links=function(ul){return Array.prototype.filter.call(ul.children,function(li){return li.tagName==='LI'&&!li.classList.contains('links')&&!li.classList.contains('og-mi')&&li.querySelector(':scope > a.sidemenu-link');});};
@@ -428,17 +432,18 @@ setTimeout(run,2500);setTimeout(run,5000);
     var t=a.querySelector('.menu_title')||a;t.textContent=it[1];
     return li;
   };
-  var group=function(tpl){
-    var li=item(tpl,['x','x','#']);if(!li)return null;li.id='og-mi-'+PC[0];li.classList.add('og-mi-pc');
+  var group=function(tpl,it){
+    var li=item(tpl,[it[0],it[1],'#']);if(!li)return null;li.classList.add('og-mi-grp');if(it[0]===PC[0])li.classList.add('og-mi-pc');
     var a=li.querySelector(':scope > a');
     var sp=document.createElement('span');sp.className=a.className;
-    var t=a.querySelector('.menu_title');if(t){t=t.cloneNode(false);t.textContent=PC[1];sp.appendChild(t);}else{sp.textContent=PC[1];}
+    var t=a.querySelector('.menu_title');if(t){t=t.cloneNode(false);t.textContent=it[1];sp.appendChild(t);}else{sp.textContent=it[1];}
     li.replaceChild(sp,a);
-    var ul=document.createElement('ul');ul.className='og-mi-sub';ul.setAttribute('data-mm-spn-title',PC[1]);
-    KIDS.forEach(function(it){var k=item(tpl,it);if(k)ul.appendChild(k);});
+    var ul=document.createElement('ul');ul.className='og-mi-sub';ul.setAttribute('data-mm-spn-title',it[1]);
+    it[3].forEach(function(c){var k=node(tpl,c);if(k)ul.appendChild(k);});
     li.appendChild(ul);
     return li;
   };
+  var node=function(tpl,it){return it[3]?group(tpl,it):item(tpl,it);};
   var fix=function(){
     var ul=document.querySelector('nav#mobile-menu .main-menu');if(!ul)return false;
     var old=links(ul);
@@ -450,7 +455,7 @@ setTimeout(run,2500);setTimeout(run,5000);
     if(!tpl)return false;
     tpl=tpl.cloneNode(true);
     var at=pool[0],frag=document.createDocumentFragment();
-    TOP.forEach(function(it){var li=(it===PC)?group(tpl):item(tpl,it);if(li)frag.appendChild(li);});
+    TREE.forEach(function(it){var li=node(tpl,it);if(li)frag.appendChild(li);});
     ul.insertBefore(frag,at);
     pool.forEach(function(li){if(li.parentNode)li.parentNode.removeChild(li);});
     return true;
