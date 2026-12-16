@@ -1,9 +1,9 @@
 {
-  "orders": 1050,
+  "orders": 1060,
   "rating": 5.0,
-  "reviews": 226,
+  "reviews": 229,
   "customers": 1400,
-  "raw_orders": 1058,
-  "raw_customers": 1431,
-  "updated_at": "2026-12-16T00:45:41+03:00"
+  "raw_orders": 1065,
+  "raw_customers": 1438,
+  "updated_at": "2026-12-17T00:45:47+03:00"
 }
