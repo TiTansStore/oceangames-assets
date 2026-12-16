@@ -413,7 +413,8 @@ setTimeout(run,2500);setTimeout(run,5000);
     ['220339287',EN?'PC Games':'ألعاب البي سي - PC Games',null,[
       ['1462054649',EN?'PC Games | Offline':'ألعاب البي سي | Offline',null,[
         ['1786185712',EN?'PC Game Bundles | Offline':'بكجات ألعاب البي سي | Offline',L+'-/c1314382021'],
-        ['413858039',EN?'Single PC Games | Offline':'ألعاب البي سي المفردة | Offline',L+'offline-games/c365938331']
+        ['413858039',EN?'Single PC Games | Offline':'ألعاب البي سي المفردة | Offline',L+'offline-games/c365938331'],
+        ['219985613',EN?'PC Simulation Games | Offline':'ألعاب المحاكاة | Offline',L+'-/c219985613']
       ]],
       ['1146889969',EN?'Private PC Games | Online':'ألعاب البي سي الخاصة | Online',L+'onlinegames/c917561752']
     ]],
