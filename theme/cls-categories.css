@@ -75,7 +75,7 @@
 /* المكان المحجوز: عرض البانر = عرض .container (حده 1480px)، مسافة 16px فوق،
    ونسبة صورة الكمبيوتر 2400/933، وصورة الجوال 1080/980 (حتى 767px).
    لإضافة قسم: أضف ,[source-value="رقم القسم"] داخل :is() هنا وفي OG_OFFER_CATS في JS. */
-.app-inner:has(salla-products-list[source="product.index"]:is([source-value="365938331"])) > .nav-header::after {
+.app-inner:has(salla-products-list[source="product.index"]:is([source-value="365938331"],[source-value="219985613"])) > .nav-header::after {
   content: "";
   display: block;
   box-sizing: border-box;
@@ -87,13 +87,13 @@
   pointer-events: none;
 }
 @media (max-width: 767px) {
-  .app-inner:has(salla-products-list[source="product.index"]:is([source-value="365938331"])) > .nav-header::after {
+  .app-inner:has(salla-products-list[source="product.index"]:is([source-value="365938331"],[source-value="219985613"])) > .nav-header::after {
     aspect-ratio: 1080 / 980;
   }
 }
 /* لما ينحط البانر (أو لو ما انحط لأي سبب) يتقفل المكان المحجوز */
-.app-inner:has(salla-products-list[source="product.index"]:is([source-value="365938331"])) > .nav-header:has(> .og-offer-bn)::after,
-.app-inner:has(salla-products-list[source="product.index"]:is([source-value="365938331"])) > .nav-header.og-offer-off::after {
+.app-inner:has(salla-products-list[source="product.index"]:is([source-value="365938331"],[source-value="219985613"])) > .nav-header:has(> .og-offer-bn)::after,
+.app-inner:has(salla-products-list[source="product.index"]:is([source-value="365938331"],[source-value="219985613"])) > .nav-header.og-offer-off::after {
   content: none;
   display: none;
 }

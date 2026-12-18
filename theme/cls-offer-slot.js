@@ -9,7 +9,7 @@
    ========================================================================== */
 (function () {
   'use strict';
-  var OG_OFFER_CATS = ['365938331'];
+  var OG_OFFER_CATS = ['365938331', '219985613'];
   var BN = 'https://cdn.jsdelivr.net/gh/TiTansStore/oceangames-assets@194216a9fa031fdfb1c9cc5375e7daa2cb32b19d/promo/offline-offer-banner-v2-';
   var ALT = 'عرض الثانية علينا: ضيف لعبتين أوفلاين للسلة والأرخص بينهم تجيك مجاناً. العرض على ألعاب الأوفلاين فقط وما يشمل البكجات';
 

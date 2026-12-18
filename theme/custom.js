@@ -469,3 +469,15 @@ setTimeout(run,2500);setTimeout(run,5000);
   };
   if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',start);}else{start();}
 }catch(e){}})();
+
+/* og v0.2.26 (2026-12-19): يشيل «أكثر من 15 منتج» من عنوان صفحة التصنيف (طلب المالك). الرقم يطلعه ثيم ملاك وهو عدد منتجات الصفحة الأولى بس. */
+(function(){try{
+  var fix=function(){
+    var t=document.getElementById('page-main-title-text');if(!t||t.getAttribute('data-og-nc'))return;
+    var s=t.querySelector(':scope > span');if(!s||!/\d/.test(s.textContent))return;
+    var p=s.previousSibling;if(p&&p.nodeType===3)p.textContent=p.textContent.replace(/\s*[-\u2013]\s*$/,'');
+    var n=s.nextSibling;while(n){var x=n.nextSibling;t.removeChild(n);n=x;}
+    t.removeChild(s);t.setAttribute('data-og-nc','1');
+  };
+  fix();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);setTimeout(fix,1500);
+}catch(e){}})();
