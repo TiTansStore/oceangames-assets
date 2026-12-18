@@ -73,3 +73,6 @@
 
 ## 2026-12-16 (live)
 - بكج اوشن: صورة القسم في الرئيسية (CSS og-pack) صارت promo/ocean-pack-feature-150-1000.webp (+150 لعبة) وانحذفت القديمة.
+
+## 2026-12-18 (repo فقط)
+- بكج اوشن: العد صار 172 لعبة مفردة بدون تكرار (tools/ocean_pack_count.py)، والرقم المعروض 170. صورة جديدة promo/ocean-pack-feature-170-1000.webp (tools/ocean_pack_image.py من قالب 150، خط Alexandria 800) وسطر الفيد صار +170. CSS og-pack الحي ما تغير (لسا يشير لصورة 150 المثبتة على 50db7c4).
