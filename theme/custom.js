@@ -301,11 +301,10 @@ setTimeout(run,2500);setTimeout(run,5000);
   var ST='https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/';
   var O='/';
   var SL=[
-    {t:'ألعاب بلايستيشن 5',em:'من 39.99 ر.س',p:'قراند 6، إلدن رينغ، ريزدنت ايفل ريكويم وغيرها، تلعبها من حسابك الشخصي مع ضمان سنة.',
-     b1:['تصفح ألعاب بلايستيشن',O+'playstation/c477347009'],b2:['اطلب قراند 6',O+'grand-theft-auto-6-ps5-primary/p822014425'],
+    {t:'ألعاب بلايستيشن 5',em:'من 39.99 ر.س',p:'إلدن رينغ، فانتوم بليد زيرو، ريزدنت ايفل ريكويم وغيرها، تلعبها من حسابك الشخصي مع ضمان سنة.',
+     b1:['تصفح ألعاب بلايستيشن',O+'playstation/c477347009'],b2:['اطلب ريزدنت ايفل ريكويم',O+'resident-evil-requiem-ps5-primary/p1732692940'],
      c:[[J+'ps5/elden-400.webp',O+'elden-ring-ps5/p280183075','إلدن رينغ'],
         ['https://cdn.jsdelivr.net/gh/TiTansStore/oceangames-assets@72f40e9/hero/light/phantom-blade-zero-poster-300.webp',O+'phantom-blade-zero-ps5/p1164838799','فانتوم بليد زيرو'],
-        [J+'ps5/gta6-400.webp',O+'grand-theft-auto-6-ps5-primary/p822014425','قراند 6','قراند 6، 169.99 ر.س'],
         [J+'ps5/requiem-400.webp',O+'resident-evil-requiem-ps5-primary/p1732692940','ريزدنت ايفل ريكويم','ريكويم، 84.99 ر.س']]},
     {t:'ألعاب أونلاين',em:'من 9.99 ر.س',p:'مودرن وارفير 4، آرك رايدرز، فيفا 27 وريد ديد 2 على حساب ستيم خاص بك، تغير بياناته وتلعب أونلاين.',
      b1:['تصفح ألعاب الأونلاين',O+'onlinegames/c917561752'],b2:['اطلب مودرن وارفير 4',O+'call-of-duty-modern-warfare-4-steam-account/p1077039676'],
@@ -344,8 +343,16 @@ setTimeout(run,2500);setTimeout(run,5000);
         if(d[3]){if(!sp){sp=document.createElement('span');sp.className=spanCls;a.insertBefore(sp,a.firstChild);}sp.textContent=d[3];}
         else if(sp){sp.parentNode.removeChild(sp);}
       }
+      for(var x=cs.length-1;x>=s.c.length;x--){cs[x].parentNode.removeChild(cs[x]);}
+      if(s.c.length===3){var fn=w.querySelector('.og-fan');if(fn)fn.classList.add('og-fan--3');}
       hs.appendChild(w);
     });
+    /* v0.2.27 (2026-12-20): الشريحة الأولى فيها تومب رايدر ليقسي اوف اتلانتس (طلب مسبق مع عداد) في الوسط، وإلدن رينغ بغلاف الإضافة. شريحة بلايستيشن بدون قراند 6 (نفذت) وريكويم في الوسط */
+    if(!document.getElementById('og-hero-x')){var st=document.createElement('style');st.id='og-hero-x';st.textContent='.og-fan--3{transform:translateX(70px)}.og-pre.og-pre--hero{border-radius:0;top:auto;bottom:0}.og-pre.og-pre--hero b{font-size:15px}.og-pre.og-pre--hero span{font-size:12px}@media (max-width:900px){.og-fan--3{transform:translateX(38px)}.og-pre.og-pre--hero{padding:4px 3px 5px}.og-pre.og-pre--hero b{font-size:11px}.og-pre.og-pre--hero span{font-size:9px}}';document.head.appendChild(st);}
+    var tx=function(t){var s=Math.max(0,Math.floor((Date.parse(t)-Date.now())/1000)),dd=Math.floor(s/86400);s%=86400;var p2=function(n){return(n<10?'0':'')+n;};return 'تفتح بعد '+dd+' يوم <bdi dir="ltr">'+p2(Math.floor(s/3600))+':'+p2(Math.floor(s%3600/60))+':'+p2(s%60)+'</bdi>';};
+    var S0=[[0,'https://cdn.jsdelivr.net/gh/TiTansStore/oceangames-assets@5a2b8bf/hero/elden-sote-322.webp',O+'elden-ring-offline-steam/p1673994218','إلدن رينغ مع الإضافة',''],[2,'https://cdn.jsdelivr.net/gh/TiTansStore/oceangames-assets@5a2b8bf/hero/trloa-400.webp',O+'tomb-raider-legacy-of-atlantis-deluxe-offline-steam/p532944116','تومب رايدر ليقسي اوف اتلانتس','طلب مسبق، 24.99 ر.س','2027-02-10T00:00:00+03:00']];
+    var c0=w0.querySelectorAll('.og-fan a');
+    S0.forEach(function(d){var a=c0[d[0]];if(!a)return;a.href=d[2];a.setAttribute('aria-label',d[3]);var im=a.querySelector('img');if(im){im.removeAttribute('srcset');im.removeAttribute('data-src');im.removeAttribute('loading');im.src=d[1];im.alt=d[3];}var sp=a.querySelector('span');if(d[4]){if(!sp){sp=document.createElement('span');sp.className=spanCls;a.insertBefore(sp,a.firstChild);}sp.textContent=d[4];}else if(sp){sp.parentNode.removeChild(sp);}if(d[5]&&Date.parse(d[5])>Date.now()&&!a.querySelector('.og-pre')){var bd=document.createElement('div');bd.className='og-pre og-pre--hero';bd.setAttribute('data-t',d[5]);bd.innerHTML='<b>طلب مسبق</b><span>'+tx(d[5])+'</span>';a.appendChild(bd);}});
     var slides=hs.children,n=slides.length,cur=0,timer=null;
     var dots=document.createElement('div');dots.className='og-hdots';
     var go=function(k){
