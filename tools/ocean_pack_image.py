@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Make the Ocean Pack feature image for a new game count.
 
-Takes the 150 template (promo/ocean-pack-feature-150-1000.webp), erases the
+Takes the 150 template (promo/ocean-pack-template-v2-1000.webp, covers swapped
+with tools/ocean_pack_swap_tiles.py on 2026-12-19), erases the
 digits in «أكثر من 150 لعبة» and draws the new number in the same font
 (Alexandria 800, tools/fonts) and colour, centred where 150 was.
 
@@ -15,7 +16,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TEMPLATE = os.path.join(ROOT, "promo", "ocean-pack-feature-150-1000.webp")
+TEMPLATE = os.path.join(ROOT, "promo", "ocean-pack-template-v2-1000.webp")
 FONT = os.path.join(ROOT, "tools", "fonts", "alexandria-latin-800-normal.woff")
 DIGITS_BOX = (678, 464, 744, 491)  # x0, y0, x1, y1 (exclusive) of "150" in the template
 ERASE_BOX = (673, 459, 749, 496)
