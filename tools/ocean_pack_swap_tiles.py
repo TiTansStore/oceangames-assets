@@ -9,7 +9,7 @@ Usage: ocean_pack_swap_tiles.py SRC.webp OUT.png  (cover files named in TILES,
 relative to the working directory). 2026-12-19 set: A0 Control Resonant,
 A1 Tomb Raider Legacy of Atlantis, A2 Stellar Blade, B1 Elden Ring Shadow of the
 Erdtree, B2 Phantom Blade Zero, B3 007 First Light, C1 Cyberpunk Phantom Liberty,
-C2 BeamNG; kept B0 RE Requiem, C0 Wukong, C3 Silksong, A3 Death Stranding 2.
+C2 Expedition 33 (BeamNG was used first, owner asked for E33 back); kept B0 RE Requiem, C0 Wukong, C3 Silksong, A3 Death Stranding 2.
 """
 import math
 import sys
@@ -44,7 +44,7 @@ TILES = {  # slot -> cover file
     "B2": "cov_pb0.png",
     "B3": "cov_007.png",
     "C1": "cov_pl.png",
-    "C2": "cov_beamng.png",
+    "C2": "cov_e33.png",
 }
 
 
