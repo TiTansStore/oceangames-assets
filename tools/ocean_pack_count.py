@@ -66,6 +66,8 @@ ALIASES = {
     "nierautomata": "nier automata",
     "control resonant": "control resonant",
     "elden ring": "elden ring",
+    "tomb raider the last revelation": "tomb raider 4 the last revelation",
+    "tomb raider chronicles": "tomb raider 5 chronicles",
 }
 
 ROMAN = {"i": "1", "ii": "2", "iii": "3", "iv": "4", "v": "5", "vi": "6", "vii": "7"}
