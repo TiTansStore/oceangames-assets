@@ -22,7 +22,8 @@ body:not(.index) .store-footer::before{background:url("data:image/svg+xml,%3Csvg
 html body.product-single .s-product-card-entry,html body .app-inner :is(.p--features__item,.s-bought-together-entry,.s-basket-gap-entry){background-color:var(--og-t-card)!important}
 /* السلة، صفحات المعلومات، المدونة، القائمة الجانبية، نوافذ البحث والدخول */
 html body .app-inner :is(.bg-white,.cart-item,.content--single-page,.s-list-tile-item,.s-cart-summary-card,.s-cart-summary-card-bar,.blog-sidebar nav,.s-product-card-entry:not(.og-featured .s-product-card-entry)){background-color:var(--og-t-card)!important}
-html body nav#mobile-menu#mobile-menu.mobile-menu,html body nav#mobile-menu ul{background-color:#DEE7F0!important}
+html body nav#mobile-menu.mobile-menu{--menu-bg:#DEE7F0!important}
+html body nav#mobile-menu ul{background-color:#DEE7F0!important}
 html body .s-modal-body{background-color:var(--og-t-card)!important}
 html body :is(.s-search-input,.s-search-history-chip,.s-search-idle-category-chip){background-color:var(--og-t-sec)!important}
 /* نافذة اللعبة الثانية علينا */
