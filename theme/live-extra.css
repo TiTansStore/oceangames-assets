@@ -28,6 +28,8 @@ html body .s-modal-body{background-color:var(--og-t-card)!important}
 html body :is(.s-search-input,.s-search-history-chip,.s-search-idle-category-chip){background-color:var(--og-t-sec)!important}
 /* الفوتر على الايباد: كان اعرض من الشاشة */
 @media(min-width:768px) and (max-width:1099px){.store-footer .footer-middle{flex-wrap:wrap!important;justify-content:space-between!important;row-gap:26px}.store-footer .footer-middle>*:first-child{flex:0 0 100%!important;width:100%!important;max-width:none!important}.store-footer .footer-middle>*:last-child{flex:0 0 100%!important;align-items:center}}
+/* روابط الفوتر: مسافة بين السطرين */
+.store-footer .footer-list a{line-height:1.4!important;margin-bottom:10px!important}
 /* نافذة اللعبة الثانية علينا */
 .ogx{position:fixed;inset:0;z-index:2147482000;display:flex;align-items:center;justify-content:center;padding:96px 16px 16px;direction:rtl;visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}
 .ogx.is-on{visibility:visible;opacity:1}
