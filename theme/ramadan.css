@@ -68,6 +68,8 @@ body.product-single .details-slider::after{content:"";position:absolute;top:0;le
 /* 11. أسفل الصفحة: أفق مساجد كحلي */
 .store-footer__inner{position:relative;background-image:url(https://cdn.jsdelivr.net/gh/TiTansStore/oceangames-assets@cefe6d4dca7611d182b01fd7f7cfd67bd981c88b/ramadan/skyline-dark.svg)!important;background-repeat:repeat-x!important;background-position:center 26px!important;background-size:1500px auto!important}
 @media(max-width:767px){.store-footer__inner{background-size:900px auto!important;background-position:center 14px!important}}
+/* ضبط الفوتر على الايباد: كان ينضغط ويطلع سكرول جانبي */
+@media(min-width:768px) and (max-width:1099px){.store-footer .footer-middle{flex-wrap:wrap!important;justify-content:space-between!important;row-gap:26px}.store-footer .footer-middle>*:first-child{flex:0 0 100%!important;width:100%!important;max-width:none!important}.store-footer .footer-middle>*:last-child{flex:0 0 100%!important;align-items:center}}
 /* 12. القائمة الجانبية: أفق خفيف تحت */
 .mm-ocd__content::after{content:"";position:absolute;left:0;right:0;bottom:0;height:150px;background:url(https://cdn.jsdelivr.net/gh/TiTansStore/oceangames-assets@cefe6d4dca7611d182b01fd7f7cfd67bd981c88b/ramadan/skyline.svg) center bottom/760px auto repeat-x;mix-blend-mode:multiply;pointer-events:none;z-index:9}
 @media(prefers-reduced-motion:reduce){.rm-o,.rm-o>span,.rm-o>span::after,.navbar-brand::after,.og-cx__game::after,.og-pack>.container>div::after,.nav-header::after,.og-offer-bn::after,.details-slider::after{animation:none!important}.rm-o>span{transform:none}}
