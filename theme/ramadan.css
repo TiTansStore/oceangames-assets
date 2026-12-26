@@ -146,6 +146,10 @@ body.index .og-hero{background:radial-gradient(760px 480px at 14% 78%,rgba(240,1
 .s-product-card-image img,body.product-single .details-slider .swiper-slide img{filter:brightness(.93)}
 .bottom-header{--header-bg:#DEE7F0}
 .app-inner select,.app-inner .form-input:not(textarea){background-color:var(--rm-card)!important}
+
+/* بقايا الابيض: موجة الفوتر، البطاقات المشابهة، صناديق السلة والمنتج */
+body:not(.index) .store-footer::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 70' preserveAspectRatio='none'%3E%3Cpath d='M0 35 C 240 0, 420 0, 720 35 S 1200 80, 1440 25 L1440 0 L0 0 Z' fill='%23D0DBE8'/%3E%3C/svg%3E") center/100% 100% no-repeat!important}
+html body.product-single .s-product-card-entry,html body .app-inner :is(.p--features__item,.s-bought-together-entry,.s-basket-gap-entry){background-color:var(--rm-card)!important}
 /* نافذة اللعبة الثانية علينا */
 .ogx{position:fixed;inset:0;z-index:2147482000;display:flex;align-items:center;justify-content:center;padding:96px 16px 16px;direction:rtl;visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}
 .ogx.is-on{visibility:visible;opacity:1}
