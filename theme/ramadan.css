@@ -61,7 +61,7 @@ body.index .og-hero{background:radial-gradient(760px 480px at 14% 78%,rgba(243,2
 .app-inner .nav-header:not(.inner)::after{content:""!important;display:block!important;position:absolute!important;inset:0 auto auto max(20px,calc(50% - 690px))!important;margin:0!important;width:92px!important;height:95px!important;background:url(https://cdn.jsdelivr.net/gh/TiTansStore/oceangames-assets@cefe6d4dca7611d182b01fd7f7cfd67bd981c88b/ramadan/card-1.webp) center top/contain no-repeat;pointer-events:none;transform-origin:50% 0;animation:rmSway 5.6s ease-in-out infinite alternate;--a:2deg}
 .og-offer-bn{position:relative}
 .og-offer-bn::after{content:"";position:absolute;top:0;left:45.5%;width:8%;aspect-ratio:320/330;background:url(https://cdn.jsdelivr.net/gh/TiTansStore/oceangames-assets@cefe6d4dca7611d182b01fd7f7cfd67bd981c88b/ramadan/card-3.webp) center top/contain no-repeat;pointer-events:none;transform-origin:50% 0;animation:rmSway 6s ease-in-out infinite alternate;--a:2deg}
-@media(max-width:767px){.og-offer-bn::after{width:15%;left:6px}}
+@media(max-width:767px){.og-offer-bn::after{display:none}}
 body.product-single .details-slider{position:relative}
 body.product-single .details-slider::after{content:"";position:absolute;top:0;left:50%;width:19%;aspect-ratio:320/330;background:url(https://cdn.jsdelivr.net/gh/TiTansStore/oceangames-assets@cefe6d4dca7611d182b01fd7f7cfd67bd981c88b/ramadan/card-1.webp) center top/contain no-repeat;pointer-events:none;z-index:3;transform-origin:50% 0;animation:rmSway 5.6s ease-in-out infinite alternate;--a:2.4deg}
 @media(max-width:767px){.app-inner .nav-header:not(.inner)::after{width:62px!important;height:64px!important;inset:0 auto auto 10px!important}}
