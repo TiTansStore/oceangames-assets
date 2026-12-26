@@ -37,6 +37,9 @@ body.index .og-hero{background:radial-gradient(760px 480px at 14% 78%,rgba(243,2
 @media(max-width:640px){.s-block__title h2{padding-inline-start:31px!important}.s-block__title h2::before{width:23px!important;height:26px!important}}
 .s-block__title h2.text-center{padding-inline-start:0!important}
 .s-block__title h2.text-center::before{position:static!important;display:inline-block!important;vertical-align:-5px;transform:none!important;margin-inline-end:10px!important}
+.og-cx__head h2{position:relative;padding-inline-start:40px}
+.og-cx__head h2::before{content:"";position:absolute;inset-inline-start:0;top:50%;transform:translateY(-54%);width:30px;height:33px;background:url(https://cdn.jsdelivr.net/gh/TiTansStore/oceangames-assets@cefe6d4dca7611d182b01fd7f7cfd67bd981c88b/ramadan/moon.webp) center/contain no-repeat}
+@media(max-width:640px){.og-cx__head h2{padding-inline-start:31px}.og-cx__head h2::before{width:23px;height:26px}}
 /* 7. مربعات الأقسام */
 .og-cx__game{position:relative}
 .og-cx__game::after{content:"";position:absolute;top:-2px;left:44%;width:84px;aspect-ratio:320/330;background:url(https://cdn.jsdelivr.net/gh/TiTansStore/oceangames-assets@cefe6d4dca7611d182b01fd7f7cfd67bd981c88b/ramadan/card-1.webp) center top/contain no-repeat;pointer-events:none;transform-origin:50% 0;animation:rmSway 5.4s ease-in-out infinite alternate;--a:2deg}
@@ -46,7 +49,7 @@ body.index .og-hero{background:radial-gradient(760px 480px at 14% 78%,rgba(243,2
 @media(min-width:900px) and (max-width:1279px){.og-cx__game:not(.og-cx__game--ps)::after{left:18px;width:74px}}
 @media(min-width:768px) and (max-width:899px){.og-cx__game:nth-child(2):not(.og-cx__game--ps)::after,.og-cx__game:nth-child(3):not(.og-cx__game--ps)::after{left:18px;width:74px}}
 @media(min-width:768px) and (max-width:1023px){.og-cx__game--ps::after{right:auto;left:34%;width:96px}}
-@media(max-width:767px){.og-cx__game::after{width:46px;left:7px}.og-cx__game--ps::after{width:42px;left:6px;right:auto}}
+@media(max-width:767px){.og-cx__game::after{width:46px;left:7px}.og-cx__game--ps::after{display:none}}
 /* 8. بكج اوشن */
 .og-pack>.container>div{position:relative}
 .og-pack>.container>div::after{content:"";position:absolute;top:0;left:47%;width:104px;aspect-ratio:320/330;background:url(https://cdn.jsdelivr.net/gh/TiTansStore/oceangames-assets@cefe6d4dca7611d182b01fd7f7cfd67bd981c88b/ramadan/card-1.webp) center top/contain no-repeat;pointer-events:none;transform-origin:50% 0;animation:rmSway 5.8s ease-in-out infinite alternate;--a:2deg;z-index:2}
