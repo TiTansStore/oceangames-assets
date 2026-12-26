@@ -33,13 +33,19 @@ body.index .og-hero{background:radial-gradient(760px 480px at 14% 78%,rgba(243,2
 @keyframes rmSwing{0%{transform:none}20%{transform:rotate(7deg)}45%{transform:rotate(-5deg)}70%{transform:rotate(3deg)}100%{transform:none}}
 /* 6. عناوين الأقسام: هلال صغير جنب العنوان */
 .s-block__title h2{position:relative;padding-inline-start:40px!important}
-.s-block__title h2::before{position:absolute!important;inset-inline-start:0;top:50%;transform:translateY(-54%);width:30px!important;height:33px!important;margin:0!important;border-radius:0!important;background:url(https://cdn.jsdelivr.net/gh/TiTansStore/oceangames-assets@cefe6d4dca7611d182b01fd7f7cfd67bd981c88b/ramadan/moon.webp) center/contain no-repeat!important}
+.s-block__title h2::before{content:""!important;position:absolute!important;inset-inline-start:0;top:50%;transform:translateY(-54%);width:30px!important;height:33px!important;margin:0!important;border-radius:0!important;background:url(https://cdn.jsdelivr.net/gh/TiTansStore/oceangames-assets@cefe6d4dca7611d182b01fd7f7cfd67bd981c88b/ramadan/moon.webp) center/contain no-repeat!important}
 @media(max-width:640px){.s-block__title h2{padding-inline-start:31px!important}.s-block__title h2::before{width:23px!important;height:26px!important}}
+.s-block__title h2.text-center{padding-inline-start:0!important}
+.s-block__title h2.text-center::before{position:static!important;display:inline-block!important;vertical-align:-5px;transform:none!important;margin-inline-end:10px!important}
 /* 7. مربعات الأقسام */
 .og-cx__game{position:relative}
 .og-cx__game::after{content:"";position:absolute;top:-2px;left:44%;width:84px;aspect-ratio:320/330;background:url(https://cdn.jsdelivr.net/gh/TiTansStore/oceangames-assets@cefe6d4dca7611d182b01fd7f7cfd67bd981c88b/ramadan/card-1.webp) center top/contain no-repeat;pointer-events:none;transform-origin:50% 0;animation:rmSway 5.4s ease-in-out infinite alternate;--a:2deg}
 .og-cx__game:nth-child(2)::after{background-image:url(https://cdn.jsdelivr.net/gh/TiTansStore/oceangames-assets@cefe6d4dca7611d182b01fd7f7cfd67bd981c88b/ramadan/card-3.webp)}.og-cx__game:nth-child(3)::after{background-image:url(https://cdn.jsdelivr.net/gh/TiTansStore/oceangames-assets@cefe6d4dca7611d182b01fd7f7cfd67bd981c88b/ramadan/card-2.webp)}
 .og-cx__game--ps::after{left:auto;right:36%;width:112px;background-image:url(https://cdn.jsdelivr.net/gh/TiTansStore/oceangames-assets@cefe6d4dca7611d182b01fd7f7cfd67bd981c88b/ramadan/card-3.webp)}
+@media(min-width:1280px){.og-cx__game:nth-child(2):not(.og-cx__game--ps)::after,.og-cx__game:nth-child(3):not(.og-cx__game--ps)::after{left:27%}}
+@media(min-width:900px) and (max-width:1279px){.og-cx__game:not(.og-cx__game--ps)::after{left:18px;width:74px}}
+@media(min-width:768px) and (max-width:899px){.og-cx__game:nth-child(2):not(.og-cx__game--ps)::after,.og-cx__game:nth-child(3):not(.og-cx__game--ps)::after{left:18px;width:74px}}
+@media(min-width:768px) and (max-width:1023px){.og-cx__game--ps::after{right:auto;left:34%;width:96px}}
 @media(max-width:767px){.og-cx__game::after{width:46px;left:7px}.og-cx__game--ps::after{width:42px;left:6px;right:auto}}
 /* 8. بكج اوشن */
 .og-pack>.container>div{position:relative}
@@ -59,4 +65,6 @@ body.product-single .details-slider::after{content:"";position:absolute;top:0;le
 /* 11. أسفل الصفحة: أفق مساجد كحلي */
 .store-footer__inner{position:relative;background-image:url(https://cdn.jsdelivr.net/gh/TiTansStore/oceangames-assets@cefe6d4dca7611d182b01fd7f7cfd67bd981c88b/ramadan/skyline-dark.svg)!important;background-repeat:repeat-x!important;background-position:center 26px!important;background-size:1500px auto!important}
 @media(max-width:767px){.store-footer__inner{background-size:900px auto!important;background-position:center 14px!important}}
+/* 12. القائمة الجانبية: أفق خفيف تحت */
+.mm-ocd__content::after{content:"";position:absolute;left:0;right:0;bottom:0;height:150px;background:url(https://cdn.jsdelivr.net/gh/TiTansStore/oceangames-assets@cefe6d4dca7611d182b01fd7f7cfd67bd981c88b/ramadan/skyline.svg) center bottom/760px auto repeat-x;mix-blend-mode:multiply;pointer-events:none;z-index:9}
 @media(prefers-reduced-motion:reduce){.rm-o,.rm-o>span,.rm-o>span::after,.navbar-brand::after,.og-cx__game::after,.og-pack>.container>div::after,.nav-header::after,.og-offer-bn::after,.details-slider::after{animation:none!important}.rm-o>span{transform:none}}
