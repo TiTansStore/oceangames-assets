@@ -145,6 +145,7 @@ body.index .og-hero{background:radial-gradient(760px 480px at 14% 78%,rgba(240,1
 /* الصور: خلفياتها البيضا تهدى شوي بدون ما تتغير الصورة */
 .s-product-card-image img,body.product-single .details-slider .swiper-slide img{filter:brightness(.93)}
 .bottom-header{--header-bg:#DEE7F0}
+.app-inner select,.app-inner .form-input:not(textarea){background-color:var(--rm-card)!important}
 /* نافذة اللعبة الثانية علينا */
 .ogx{position:fixed;inset:0;z-index:2147482000;display:flex;align-items:center;justify-content:center;padding:96px 16px 16px;direction:rtl;visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}
 .ogx.is-on{visibility:visible;opacity:1}
@@ -204,3 +205,4 @@ body.ogx-lock{overflow:hidden}
  .ogx__w>div,.ogx__w img{width:132px}.ogx__w img{height:132px}
 }
 @media(prefers-reduced-motion:reduce){.ogx *,.ogx__card{animation-duration:.01s!important;transition-duration:.01s!important}}
+body.ogx-lock salla-add-product-toast{visibility:hidden!important}
