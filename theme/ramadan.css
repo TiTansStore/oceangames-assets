@@ -1,0 +1,62 @@
+/* ===== رمضان | اوشن قيمز: زينة ذهبية معلقة فوق تصميم المتجر نفسه ===== */
+:root{--rm-gold:#C8922E;--rm-gold2:#F3CF7A;--rm-ink:#0B2545}
+/* 1. الشعار */
+.store-header .navbar-brand img{visibility:hidden!important}
+.store-header .navbar-brand{position:relative;width:78px;height:56px;display:block!important;padding:0!important}
+.store-header .navbar-brand::after{content:"";position:absolute;inset:-7px -9px -5px;background:url(https://cdn.jsdelivr.net/gh/TiTansStore/oceangames-assets@cefe6d4dca7611d182b01fd7f7cfd67bd981c88b/ramadan/logo.webp) center/contain no-repeat;transform-origin:70% 70%;animation:rmBob 4.6s ease-in-out infinite}
+/* 2. الشريط العلوي */
+.store-header .angel-ad{background:linear-gradient(90deg,#0B2545,#123A6B 50%,#0B2545)!important;box-shadow:inset 0 -1px 0 rgba(243,207,122,.55)}
+/* 3. الزينة المعلقة */
+.rm-hang{position:absolute;inset:0 0 auto 0;height:0;z-index:3;pointer-events:none;direction:ltr}
+.rm-o{position:absolute;top:0;left:var(--x);width:var(--w);margin-left:calc(var(--w)*var(--c,.5)*-1);transform-origin:calc(var(--c,.5)*100%) 0;animation:rmSway var(--t,5s) ease-in-out var(--dl,0s) infinite alternate}
+.rm-o>span{display:block;transform:translateY(-130%);animation:rmDrop 1.25s cubic-bezier(.2,1.25,.35,1) var(--in,0s) forwards}
+.rm-o>span::before{content:"";display:block;width:2px;height:var(--l);margin-left:calc(var(--c,.5)*100% - 1px);background:linear-gradient(90deg,#E9C374,#A8762A);border-radius:1px}
+.rm-o img{display:block;width:100%;height:auto;margin-top:-2px;position:relative;z-index:1;filter:drop-shadow(0 12px 14px rgba(60,38,10,.22))}
+.rm-o--f>span::after{content:"";position:absolute;left:50%;bottom:0;width:230%;aspect-ratio:1;transform:translate(-50%,24%);background:radial-gradient(closest-side,rgba(255,196,92,.42),rgba(255,196,92,.12) 55%,transparent);animation:rmGlow 3.2s ease-in-out infinite;z-index:0}
+.rm-o--b>span::after{background:radial-gradient(closest-side,rgba(96,190,255,.36),rgba(96,190,255,.1) 55%,transparent)}
+@keyframes rmSway{from{transform:rotate(calc(var(--a,3deg)*-1))}to{transform:rotate(var(--a,3deg))}}
+@keyframes rmDrop{to{transform:none}}
+@keyframes rmGlow{0%,100%{opacity:.75}50%{opacity:1}}
+@keyframes rmBob{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg) translateY(-1px)}}
+/* 4. الواجهة */
+body.index .og-hero{background:radial-gradient(760px 480px at 14% 78%,rgba(243,207,122,.30),transparent 64%),radial-gradient(820px 460px at 88% 12%,rgba(0,111,191,.10),transparent 62%),linear-gradient(180deg,#FBF8F1 0%,#F5F8FC 62%)!important}
+.og-hero__wrap{z-index:2}
+.rm-sky{position:absolute;left:0;right:0;bottom:0;height:300px;z-index:0;pointer-events:none;background:url(https://cdn.jsdelivr.net/gh/TiTansStore/oceangames-assets@cefe6d4dca7611d182b01fd7f7cfd67bd981c88b/ramadan/skyline.svg) center bottom/1600px auto repeat-x;opacity:.9}
+.og-hero .og-hero__wave{z-index:1}
+.og-hero h1 em::after,.og-hero .og-hs-t em::after{background:linear-gradient(90deg,#F3CF7A,#E2AE4A)!important;opacity:.55}
+/* 5. صور المنتجات: الصورة نفسها وفوقها زينة معلقة */
+.s-product-card-image{position:relative;overflow:hidden}
+.s-product-card-image::after{content:"";position:absolute;top:-1px;left:49.5%;width:20%;aspect-ratio:320/330;background:url(https://cdn.jsdelivr.net/gh/TiTansStore/oceangames-assets@cefe6d4dca7611d182b01fd7f7cfd67bd981c88b/ramadan/card-1.webp) center top/contain no-repeat;transform-origin:50% 0;pointer-events:none;z-index:2;transition:transform .5s}
+.swiper-slide:nth-child(3n+2) .s-product-card-image::after,.s-products-list-wrapper>*:nth-child(3n+2) .s-product-card-image::after{background-image:url(https://cdn.jsdelivr.net/gh/TiTansStore/oceangames-assets@cefe6d4dca7611d182b01fd7f7cfd67bd981c88b/ramadan/card-2.webp)}
+.swiper-slide:nth-child(3n) .s-product-card-image::after,.s-products-list-wrapper>*:nth-child(3n) .s-product-card-image::after{background-image:url(https://cdn.jsdelivr.net/gh/TiTansStore/oceangames-assets@cefe6d4dca7611d182b01fd7f7cfd67bd981c88b/ramadan/card-3.webp)}
+@media(hover:hover){.s-product-card-entry:hover .s-product-card-image::after{animation:rmSwing 1.6s ease-in-out}}
+@keyframes rmSwing{0%{transform:none}20%{transform:rotate(7deg)}45%{transform:rotate(-5deg)}70%{transform:rotate(3deg)}100%{transform:none}}
+/* 6. عناوين الأقسام: هلال صغير جنب العنوان */
+.s-block__title h2{position:relative;padding-inline-start:40px!important}
+.s-block__title h2::before{position:absolute!important;inset-inline-start:0;top:50%;transform:translateY(-54%);width:30px!important;height:33px!important;margin:0!important;border-radius:0!important;background:url(https://cdn.jsdelivr.net/gh/TiTansStore/oceangames-assets@cefe6d4dca7611d182b01fd7f7cfd67bd981c88b/ramadan/moon.webp) center/contain no-repeat!important}
+@media(max-width:640px){.s-block__title h2{padding-inline-start:31px!important}.s-block__title h2::before{width:23px!important;height:26px!important}}
+/* 7. مربعات الأقسام */
+.og-cx__game{position:relative}
+.og-cx__game::after{content:"";position:absolute;top:-2px;left:44%;width:84px;aspect-ratio:320/330;background:url(https://cdn.jsdelivr.net/gh/TiTansStore/oceangames-assets@cefe6d4dca7611d182b01fd7f7cfd67bd981c88b/ramadan/card-1.webp) center top/contain no-repeat;pointer-events:none;transform-origin:50% 0;animation:rmSway 5.4s ease-in-out infinite alternate;--a:2deg}
+.og-cx__game:nth-child(2)::after{background-image:url(https://cdn.jsdelivr.net/gh/TiTansStore/oceangames-assets@cefe6d4dca7611d182b01fd7f7cfd67bd981c88b/ramadan/card-3.webp)}.og-cx__game:nth-child(3)::after{background-image:url(https://cdn.jsdelivr.net/gh/TiTansStore/oceangames-assets@cefe6d4dca7611d182b01fd7f7cfd67bd981c88b/ramadan/card-2.webp)}
+.og-cx__game--ps::after{left:auto;right:36%;width:112px;background-image:url(https://cdn.jsdelivr.net/gh/TiTansStore/oceangames-assets@cefe6d4dca7611d182b01fd7f7cfd67bd981c88b/ramadan/card-3.webp)}
+@media(max-width:767px){.og-cx__game::after{width:46px;left:7px}.og-cx__game--ps::after{width:42px;left:6px;right:auto}}
+/* 8. بكج اوشن */
+.og-pack>.container>div{position:relative}
+.og-pack>.container>div::after{content:"";position:absolute;top:0;left:47%;width:104px;aspect-ratio:320/330;background:url(https://cdn.jsdelivr.net/gh/TiTansStore/oceangames-assets@cefe6d4dca7611d182b01fd7f7cfd67bd981c88b/ramadan/card-1.webp) center top/contain no-repeat;pointer-events:none;transform-origin:50% 0;animation:rmSway 5.8s ease-in-out infinite alternate;--a:2deg;z-index:2}
+@media(max-width:767px){.og-pack>.container>div::after{width:66px;left:auto;right:16px}}
+/* 9. الجوال */
+@media(max-width:899px){.rm-sky{height:150px;background-size:800px auto}.store-header .navbar-brand{width:70px;height:50px}}
+/* 10. الصفحات الداخلية: القسم والسلة والمنتج */
+.app-inner .nav-header:not(.inner){position:relative;overflow:hidden}
+.app-inner .nav-header:not(.inner)::after{content:""!important;display:block!important;position:absolute!important;inset:0 auto auto max(20px,calc(50% - 690px))!important;margin:0!important;width:92px!important;height:95px!important;background:url(https://cdn.jsdelivr.net/gh/TiTansStore/oceangames-assets@cefe6d4dca7611d182b01fd7f7cfd67bd981c88b/ramadan/card-1.webp) center top/contain no-repeat;pointer-events:none;transform-origin:50% 0;animation:rmSway 5.6s ease-in-out infinite alternate;--a:2deg}
+.og-offer-bn{position:relative}
+.og-offer-bn::after{content:"";position:absolute;top:0;left:45.5%;width:8%;aspect-ratio:320/330;background:url(https://cdn.jsdelivr.net/gh/TiTansStore/oceangames-assets@cefe6d4dca7611d182b01fd7f7cfd67bd981c88b/ramadan/card-3.webp) center top/contain no-repeat;pointer-events:none;transform-origin:50% 0;animation:rmSway 6s ease-in-out infinite alternate;--a:2deg}
+@media(max-width:767px){.og-offer-bn::after{width:15%;left:6px}}
+body.product-single .details-slider{position:relative}
+body.product-single .details-slider::after{content:"";position:absolute;top:0;left:50%;width:19%;aspect-ratio:320/330;background:url(https://cdn.jsdelivr.net/gh/TiTansStore/oceangames-assets@cefe6d4dca7611d182b01fd7f7cfd67bd981c88b/ramadan/card-1.webp) center top/contain no-repeat;pointer-events:none;z-index:3;transform-origin:50% 0;animation:rmSway 5.6s ease-in-out infinite alternate;--a:2.4deg}
+@media(max-width:767px){.app-inner .nav-header:not(.inner)::after{width:62px!important;height:64px!important;inset:0 auto auto 10px!important}}
+/* 11. أسفل الصفحة: أفق مساجد كحلي */
+.store-footer__inner{position:relative;background-image:url(https://cdn.jsdelivr.net/gh/TiTansStore/oceangames-assets@cefe6d4dca7611d182b01fd7f7cfd67bd981c88b/ramadan/skyline-dark.svg)!important;background-repeat:repeat-x!important;background-position:center 26px!important;background-size:1500px auto!important}
+@media(max-width:767px){.store-footer__inner{background-size:900px auto!important;background-position:center 14px!important}}
+@media(prefers-reduced-motion:reduce){.rm-o,.rm-o>span,.rm-o>span::after,.navbar-brand::after,.og-cx__game::after,.og-pack>.container>div::after,.nav-header::after,.og-offer-bn::after,.details-slider::after{animation:none!important}.rm-o>span{transform:none}}
