@@ -47,7 +47,8 @@ function open(){
  '<button type="button" class="rmp__b" style="--i:10"><span>'+CP+'نسخ الكود</span></button><div class="rmp__n" style="--i:11" aria-live="polite"><span>مرة وحدة لكل عميل، طول شهر رمضان</span></div></div></div>'+
  '<button type="button" class="rmp__x" aria-label="اغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>';
  document.body.appendChild(d);
- var root=document.documentElement,last=document.activeElement,box=d.querySelector('.rmp__box'),btn=d.querySelector('.rmp__b'),x=d.querySelector('.rmp__x'),note=d.querySelector('.rmp__n span'),done=false;
+ /* القفل على body مو html: كود لينيس في المتجر يدخل في حلقة لا نهائية لو انقفل html */
+ var root=document.body,last=document.activeElement,box=d.querySelector('.rmp__box'),btn=d.querySelector('.rmp__b'),x=d.querySelector('.rmp__x'),note=d.querySelector('.rmp__n span'),done=false;
  function close(){d.classList.remove('is-on');root.classList.remove('rmp-lock');document.removeEventListener('keydown',key,true);setTimeout(function(){d.remove()},420);try{last&&last.focus&&last.focus({preventScroll:true})}catch(e){}}
  function key(ev){if(ev.key==='Escape'){close();return}if(ev.key==='Tab'){ev.preventDefault();(document.activeElement===btn?x:btn).focus()}}
  function copied(){btn.querySelector('span').innerHTML=OK+'تم نسخ الكود';note.textContent='حطه في خانة كود الخصم وانت تدفع';

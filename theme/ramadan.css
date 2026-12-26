@@ -113,7 +113,7 @@ body.product-single .details-slider::after{content:"";position:absolute;top:0;le
 .rmp__x:hover{background:rgba(255,255,255,.2)}.rmp__x svg{width:20px;height:20px}
 .rmp__p{position:absolute;left:50%;top:50%;width:1.7em;height:1.7em;margin:-.85em;pointer-events:none;background:url(https://cdn.jsdelivr.net/gh/TiTansStore/oceangames-assets@8f9801ba5127383ff7fd6a15fad38770946eab9a/ramadan/star.webp) center/contain no-repeat;animation:rmpP .95s cubic-bezier(.15,.7,.4,1) forwards}
 @keyframes rmpP{from{transform:translate(0,0) scale(.4);opacity:1}to{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(1.5);opacity:0}}
-html.rmp-lock{overflow:hidden}
+body.rmp-lock{overflow:hidden}
 @media(max-width:640px){.rmp__n span{font-size:3.6em}}
 @media(max-height:540px){.rmp{--w:min(450px,90vw,calc((100vh - 20px)*.704))}.rmp .rmp__x{position:fixed;top:12px;left:12px}}
 @media(prefers-reduced-motion:reduce){.rmp *,.rmp *::before,.rmp *::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
