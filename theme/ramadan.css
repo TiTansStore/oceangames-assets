@@ -117,3 +117,17 @@ body.rmp-lock{overflow:hidden}
 @media(max-width:640px){.rmp__n span{font-size:3.6em}}
 @media(max-height:540px){.rmp{--w:min(450px,90vw,calc((100vh - 20px)*.704))}.rmp .rmp__x{position:fixed;top:12px;left:12px}}
 @media(prefers-reduced-motion:reduce){.rmp *,.rmp *::before,.rmp *::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
+/* 14. درجة الابيض: اغمق شوي عشان تريح العين */
+html:root{--rm-page:#E4EBF3;--rm-sec:#EBF0F6;--rm-card:#F5F8FB;--rm-band:#DCE5EF;--rm-tint:#D5E3F2;--og-bg:#E4EBF3;--og-surface:#F5F8FB;--og-shallow:#D5E3F2}
+body.color-mode-light{background-color:var(--rm-page)!important}
+html body .header-inner.inner{--header-bg:rgba(241,245,249,.97)}
+html body :is(.s-block:not(.og-featured),salla-products-list,.product-single) .s-product-card-entry{background-color:var(--rm-card)!important}
+html body :is(.s-block--testimonials,.nav-header,.app-inner) .flex.h-full.transition-shadow,html body .faqs-list__item.bg-gray-100,html body.product-single :is(#product-tabs-faqs,.tabs-wrapper__product,.sticky-product-bar,.s-block--payment,.is-sold,details.og-acc){background-color:var(--rm-card)!important}
+html body.product-single .app-inner>.bg-gray-100.da-bgg:not(.store-footer){background-color:var(--rm-band)!important}
+.og-btn--o{background-color:var(--rm-card)!important}
+body.index section.s-block.og-cats,body.index section.s-block.og-featured,body.index section.og-delivery{background-color:var(--rm-sec)!important}
+.og-hero__wave path{fill:var(--rm-sec)!important}
+body.index .og-hero{background:radial-gradient(760px 480px at 14% 78%,rgba(240,196,104,.30),transparent 64%),radial-gradient(820px 460px at 88% 12%,rgba(0,111,191,.12),transparent 62%),linear-gradient(180deg,#F2EFE8 0%,#E6ECF4 62%)!important}
+.app-inner .nav-header:not(.inner){background-color:var(--rm-band)!important}
+.og-offline::after{background:var(--rm-sec)!important;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 40 C 240 0, 420 0, 720 40 S 1200 90, 1440 30 L1440 0 L0 0 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 40 C 240 0, 420 0, 720 40 S 1200 90, 1440 30 L1440 0 L0 0 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.rm-sky{mix-blend-mode:multiply;opacity:1}
