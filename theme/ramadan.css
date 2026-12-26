@@ -152,6 +152,6 @@ body:not(.index) .store-footer::before{background:url("data:image/svg+xml,%3Csvg
 html body.product-single .s-product-card-entry,html body .app-inner :is(.p--features__item,.s-bought-together-entry,.s-basket-gap-entry){background-color:var(--rm-card)!important}
 /* السلة، صفحات المعلومات، المدونة، القائمة الجانبية، نوافذ البحث والدخول */
 html body .app-inner :is(.bg-white,.cart-item,.content--single-page,.s-list-tile-item,.s-cart-summary-card,.s-cart-summary-card-bar,.blog-sidebar nav,.s-product-card-entry:not(.og-featured .s-product-card-entry)){background-color:var(--rm-card)!important}
-html body :is(.mobile-menu.mm-spn,.mobile-menu ul,.mobile-menu.mm-spn::after){background-color:#DEE7F0!important}
+html body nav#mobile-menu#mobile-menu.mobile-menu,html body nav#mobile-menu ul{background-color:#DEE7F0!important}
 html body .s-modal-body{background-color:var(--rm-card)!important}
 html body :is(.s-search-input,.s-search-history-chip,.s-search-idle-category-chip){background-color:var(--rm-sec)!important}
